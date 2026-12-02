@@ -8,7 +8,7 @@ rule-anchor:
   S1: &S1 {type: select, proxies: [vpsUS1手动, vpsUS2手动, vpsUS3手动, vpsAU1手动, 全部自动选择, 全部手动选择, 直连]}
   S5: &S5 {type: url-test, proxies: [直连, DIRECT], interval: 3600, lazy: true, url: "http://connect.rom.miui.com/generate_204"}
   # 节点筛选
-  Exclude: &Exclude "^((?!(官网|剩余|流量|套餐|订阅|到期时间|直连|GB|Expire Date|Traffic|ExpireDate)).)*$"
+  #Exclude: &Exclude "^((?!(官网|剩余|流量|套餐|订阅|到期时间|直连|GB|Expire Date|Traffic|ExpireDate)).)*$"
   # 策略组
   SD1: &SD1 {type: select, use: [vps1]}
   SD2: &SD2 {type: select, use: [vps2]}
@@ -166,8 +166,8 @@ proxy-groups:
   - {name: vpsUS2手动, <<: *SD2, icon: *All}
   - {name: vpsUS3手动, <<: *SD3, icon: *All}
   - {name: vpsAU1手动, <<: *SD4, icon: *All}
-  - {name: 全部手动选择, type: select, include-all: true, filter: *Exclude, icon: *All}
-  - {name: 全部自动选择, <<: *URL, filter: *Exclude, icon: *Auto}
+  - {name: 全部手动选择, type: select, include-all: true, icon: *All}
+  - {name: 全部自动选择, <<: *URL, icon: *Auto}
   - {name: 延迟辅助, <<: *S5, icon: *Auto}
   - {name: GLOBAL, <<: *G1, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/all.png"}
 
