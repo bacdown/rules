@@ -4,8 +4,8 @@
 rule-anchor:
   P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300}, proxy: 直连}
   # 节点选择
-  G1: &G1 {type: select, proxies: [默认代理, vpsUS1手动, vpsUS2手动, vpsUS3手动, vpsAU1手动, 全部自动选择, 全部手动选择, 直连]}
-  S1: &S1 {type: select, proxies: [vpsUS1手动, vpsUS2手动, vpsUS3手动, vpsAU1手动, 全部自动选择, 全部手动选择, 直连]}
+  G1: &G1 {type: select, proxies: [默认代理, vps1手动, vps2手动, vps3手动, vps4手动, 全部自动选择, 全部手动选择, 直连]}
+  S1: &S1 {type: select, proxies: [vps1手动, vps2手动, vps3手动, vps4手动, 全部自动选择, 全部手动选择, 直连]}
   S5: &S5 {type: url-test, proxies: [直连, DIRECT], interval: 3600, lazy: true, url: "http://connect.rom.miui.com/generate_204"}
   # 节点筛选
   #Exclude: &Exclude "^((?!(官网|剩余|流量|套餐|订阅|到期时间|直连|GB|Expire Date|Traffic|ExpireDate)).)*$"
@@ -162,10 +162,10 @@ proxy-groups:
   - {name: OneDrive, <<: *S1, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/onedrive.png"}
   - {name: Apple, <<: *S1, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/apple.png"}
   - {name: 漏网之鱼, <<: *G1, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/final.png"}
-  - {name: vpsUS1手动, <<: *SD1, icon: *All}
-  - {name: vpsUS2手动, <<: *SD2, icon: *All}
-  - {name: vpsUS3手动, <<: *SD3, icon: *All}
-  - {name: vpsAU1手动, <<: *SD4, icon: *All}
+  - {name: vps1手动, <<: *SD1, icon: *All}
+  - {name: vps2手动, <<: *SD2, icon: *All}
+  - {name: vps3手动, <<: *SD3, icon: *All}
+  - {name: vps4手动, <<: *SD4, icon: *All}
   - {name: 全部手动选择, type: select, include-all: true, icon: *All}
   - {name: 全部自动选择, <<: *URL, icon: *Auto}
   - {name: 延迟辅助, <<: *S5, icon: *Auto}
